@@ -66,4 +66,8 @@ El tercer argumento indica como liberar los recursos una vez que el tarea se ha 
 
 ### Sincronización
 
-La función _thread_pool_wait(thread_pool_p)_ bloquea hasta que se vacíe la cola de trabajos.
+La función _thread_pool_wait(thread_pool_p)_ bloquea hasta que se vacíe la cola y todos los threads terminen sus trabajos.
+
+### Otros
+
+No olvidar liberar los recursos del pool con _destroy_thread_pool(thread_pool_p)_.
