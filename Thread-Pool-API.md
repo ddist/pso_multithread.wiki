@@ -21,7 +21,7 @@
 	int main(int argc, char const *argv[])
 	{
 		thread_pool_p tpool;
-		create_thread_pool(4, &tpool);
+		if(create_thread_pool(4, &tpool)) exit(EXIT_FAILURE);
 		int a[10] = {1,2,3,4,5,6,7,8,9,10};
 		for(int i=0; i < 10; i++) {
 			add_job_to_thread_pool((void *)work, &a[i], FREE_NONE, tpool);
@@ -48,7 +48,7 @@ La función _add_job_to_thread_pool_ recibe como argumento un puntero a la funci
 	int main(int argc, char const *argv[])
 	{
 		thread_pool_p tpool;
-		create_thread_pool(4, &tpool);
+		if(create_thread_pool(4, &tpool)) exit(EXIT_FAILURE);
 
 		for(int i=0; i < 10; i++) {
 			arg* my_args = malloc(sizeof(arg));
@@ -68,6 +68,6 @@ El tercer argumento indica como liberar los recursos una vez que el tarea se ha 
 
 La función _thread_pool_wait(thread_pool_p)_ bloquea hasta que se vacíe la cola y todos los threads terminen sus trabajos.
 
-### Otros
+### Consideraciones
 
 No olvidar liberar los recursos del pool con _destroy_thread_pool(thread_pool_p)_ y siempre revisar si _create_thread_pool(unsigned int, thread_pool_p*)_ terminó de forma exitosa antes de continuar con la ejecución.
