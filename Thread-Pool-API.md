@@ -70,4 +70,4 @@ La función _thread_pool_wait(thread_pool_p)_ bloquea hasta que se vacíe la col
 
 ### Otros
 
-No olvidar liberar los recursos del pool con _destroy_thread_pool(thread_pool_p)_.
+No olvidar liberar los recursos del pool con _destroy_thread_pool(thread_pool_p)_ y siempre revisar si _create_thread_pool(unsigned int, thread_pool_p*)_ terminó de forma exitosa antes de continuar con la ejecución.
